@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscador de URLs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 15px;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 18px;
+      margin: 0;
+      flex: 1 100%;
+      text-align: center;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: none;
+      background: #00e5ff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover { opacity: 0.8; }
+
+    #error {
+      color: #ff6b6b;
+      font-size: 14px;
+      margin-top: 5px;
+      width: 100%;
+      text-align: center;
+    }
+
+    #viewer {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #fff;
+    }
+
+    footer {
+      padding: 6px;
+      text-align: center;
+      font-size: 12px;
+      background: rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔎 Buscador de URLs</h1>
+  <input type="text" id="search" placeholder="Escribe el nombre... (ej: youtube)" onkeydown="if(event.key==='Enter') buscar()">
+  <button onclick="buscar()">Buscar</button>
+  <div id="error"></div>
+</header>
+
+<iframe id="viewer"></iframe>
+
+<footer>
+  Página creada con ❤️ — Puedes modificar tus URLs fácilmente
+</footer>
+
+<script>
+  const urls = {
+    "google": "https://www.google.com",
+    "youtube": "https://www.youtube.com",
+    "facebook": "https://www.facebook.com",
+    "github": "https://www.github.com",
+    "wikipedia": "https://www.wikipedia.org"
+  };
+
+  function buscar() {
+    const texto = document.getElementById('search').value.toLowerCase().trim();
+    const viewer = document.getElementById('viewer');
+    const error = document.getElementById('error');
+
+    if (!texto) return;
+
+    if (urls[texto]) {
+      viewer.src = urls[texto];
+      error.textContent = "";
+    } else {
+      error.textContent = "❌ No se encontró ese nombre";
+    }
+  }
+</script>
+
+</body>
+</html>
